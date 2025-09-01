@@ -1,0 +1,25 @@
+<div class="container mt-4">
+	<h2>Liste des espaces d'entrepôt</h2>
+	<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+	<table class="table table-bordered" *ngIf="espaces.length">
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>ID Tag</th>
+				<th>Nom Responsable</th>
+				<th>Email Responsable</th>
+				<th>Téléphone Responsable</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr *ngFor="let espace of espaces">
+				<td>{{ espace.id }}</td>
+				<td>{{ espace.idTag }}</td>
+				<td>{{ espace.nomResponsable }}</td>
+				<td>{{ espace.mailResp }}</td>
+				<td>{{ espace.telResp }}</td>
+			</tr>
+		</tbody>
+	</table>
+	<div *ngIf="!espaces.length && !error">Aucun espace trouvé.</div>
+</div>
